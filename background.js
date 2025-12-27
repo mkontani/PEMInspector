@@ -22,8 +22,8 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
           {
             url: chrome.runtime.getURL("popup.html"),
             type: "popup",
-            width: 850,
-            height: 700
+            width: 600,
+            height: 1000
           },
           () => {
             setTimeout(() => {

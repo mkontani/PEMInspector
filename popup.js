@@ -26,20 +26,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     
     let statusClass = 'status-valid';
-    let statusText = '有効';
+    let statusText = 'Valid';
     let statusIcon = '✓';
     
     if (diffDays < 0) {
       statusClass = 'status-expired';
-      statusText = '期限切れ';
+      statusText = 'Expired';
       statusIcon = '✗';
     } else if (diffDays < 30) {
       statusClass = 'status-warning';
-      statusText = 'まもなく期限切れ';
+      statusText = 'Expiring Soon';
       statusIcon = '⚠';
     } else if (diffDays < 90) {
       statusClass = 'status-caution';
-      statusText = '要注意';
+      statusText = 'Caution';
       statusIcon = '⚡';
     }
     
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="expiry-status ${expiryStatus.statusClass}">
                   <span class="status-icon">${expiryStatus.statusIcon}</span>
                   <span class="status-text">${expiryStatus.statusText}</span>
-                  ${expiryStatus.diffDays >= 0 ? `<span class="status-days">(${expiryStatus.diffDays}日)</span>` : ''}
+                  ${expiryStatus.diffDays >= 0 ? `<span class="status-days">(${expiryStatus.diffDays} days)</span>` : ''}
                 </span>
               </div>
             `;
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <td>
               <div class="field-value-container">
                 <div class="field-value">${value}</div>
-                <button class="copy-btn" title="コピー">📋</button>
+                <button class="copy-btn" title="Copy">📋</button>
               </div>
             </td>
           </tr>
