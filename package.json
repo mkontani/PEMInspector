@@ -1,11 +1,14 @@
 {
   "name": "pem-inspector",
-  "version": "1.1",
+  "version": "1.1.1",
   "description": "Parses and inspects X.509 or CSR PEM data on a webpage.",
   "main": "background.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "browserify node_modules/jsrsasign/lib/jsrsasign.js -o jsrsasign.js -s jsrsasign"
+    "build": "browserify node_modules/jsrsasign/lib/jsrsasign.js -o jsrsasign.js -s jsrsasign",
+    "version:patch": "npm version patch && node -e \"const fs=require('fs');const pkg=require('./package.json');const m=JSON.parse(fs.readFileSync('manifest.json'));m.version=pkg.version;fs.writeFileSync('manifest.json',JSON.stringify(m,null,2));const r=fs.readFileSync('README.md','utf8');fs.writeFileSync('README.md',r.replace(/version-[0-9.]+-blue/,'version-'+pkg.version+'-blue'));console.log('Updated to version '+pkg.version);\"",
+    "version:minor": "npm version minor && node -e \"const fs=require('fs');const pkg=require('./package.json');const m=JSON.parse(fs.readFileSync('manifest.json'));m.version=pkg.version;fs.writeFileSync('manifest.json',JSON.stringify(m,null,2));const r=fs.readFileSync('README.md','utf8');fs.writeFileSync('README.md',r.replace(/version-[0-9.]+-blue/,'version-'+pkg.version+'-blue'));console.log('Updated to version '+pkg.version);\"",
+    "version:major": "npm version major && node -e \"const fs=require('fs');const pkg=require('./package.json');const m=JSON.parse(fs.readFileSync('manifest.json'));m.version=pkg.version;fs.writeFileSync('manifest.json',JSON.stringify(m,null,2));const r=fs.readFileSync('README.md','utf8');fs.writeFileSync('README.md',r.replace(/version-[0-9.]+-blue/,'version-'+pkg.version+'-blue'));console.log('Updated to version '+pkg.version);\""
   },
   "keywords": [
     "pem",
